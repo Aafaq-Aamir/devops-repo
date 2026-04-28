@@ -1,0 +1,6 @@
+FROM python:3.13
+WORKDIR /app
+COPY . .
+RUN pip install Flask gunicorn
+ENV PORT=80
+CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 main:app
